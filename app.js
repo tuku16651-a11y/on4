@@ -1,12 +1,12 @@
 /* =============================================
-   SUSHI KATANA — APP.JS
+   on4gastro — APP.JS
    ============================================= */
 
 'use strict';
 
 // ─── Constants ───────────────────────────────
 const WA_NUMBER = '994559406018';
-const PAGE_SCROLL_MAP = {};   // page -> scrollY before leaving
+const PAGE_SCROLL_MAP = {};
 let currentPage = 'home';
 let currentModalProduct = null;
 let currentVacancy = null;
@@ -14,214 +14,274 @@ let cart = [];
 
 // ─── DATA ─────────────────────────────────────
 
+const FOOD_IMG = 'images/food.jpg';
+
 const menuData = {
-  sets: [
+  bruschetta: [
     {
-      id: 's1',
-      name: 'Set N1 — Super Təklif',
-      desc: '70 əd. müxtəlif suşi + 1L Coca-Cola pulsuz! Böyük yığıncaqlar üçün ideal seçim.',
-      price: 29,
-      weight: '70 əd. + 1L Cola',
-      img: 'images/set-n1.jpg',
-      badge: 'Super Təklif'
+      id: 'b1',
+      name: 'Brusketta qızardılmış krevetka, rukola və avokado ilə',
+      desc: 'Qızardılmış krevetka, təzə rukola və kremli avokado ilə hazırlanmış dadlı brusketta.',
+      price: 20,
+      weight: '1 ədəd',
+      img: FOOD_IMG
     },
     {
-      id: 's2',
-      name: 'Set N3',
-      desc: '30 əd. müxtəlif suşi — California, Philadelphia, Hot Crab, Hot Salmon, Baked, Maki daxildir.',
-      price: 19,
-      weight: '30 əd.',
-      img: 'images/set-n3.jpg',
+      id: 'b2',
+      name: 'Brusketta rostbif və trüf-mayo sousu ilə',
+      desc: 'Nazik kəsilmiş rostbif ət və aromatik trüf-mayo sousu ilə hazırlanmış premium brusketta.',
+      price: 20,
+      weight: '1 ədəd',
+      img: FOOD_IMG
+    },
+    {
+      id: 'b3',
+      name: 'Brusketta stracciatella, salsa pomidor və pesto ilə',
+      desc: 'Kremli stracciatella pendir, təzə domates salsa və əl ilə hazırlanmış pesto ilə.',
+      price: 18,
+      weight: '1 ədəd',
+      img: FOOD_IMG
+    },
+    {
+      id: 'b4',
+      name: 'Brusketta hisə verilmiş ilan balığı, avokado və acı sous ilə',
+      desc: 'Hisə verilmiş ilan balığı, avokado və xüsusi acı sous kombinasiyası.',
+      price: 20,
+      weight: '1 ədəd',
+      img: FOOD_IMG
+    },
+    {
+      id: 'b5',
+      name: 'Borodin çörəyində qızıl balıq və qırmızı kürü',
+      desc: 'Borodin çörəyi üzərində premium qızıl balıq və qırmızı kürü ilə.',
+      price: 10,
+      weight: '1 ədəd',
+      img: FOOD_IMG
+    },
+    {
+      id: 'b6',
+      name: 'Borodin çörəyində şprot, turşu xiyar və xüsusi sous',
+      desc: 'Borodin çörəyi üzərində şprot balıqları, turşu xiyar və ev sousu ilə.',
+      price: 10,
+      weight: '1 ədəd',
+      img: FOOD_IMG
+    },
+    {
+      id: 'b7',
+      name: 'Borodin çörəyində qara kürü və marinadlanmış kilkə',
+      desc: 'Borodin çörəyi üzərində qara kürü və marinadlanmış kilkə ilə dadlı kombinasiya.',
+      price: 10,
+      weight: '1 ədəd',
+      img: FOOD_IMG
+    }
+  ],
+  cold: [
+    {
+      id: 'c1',
+      name: 'Karamelize olunmuş soğan və konyaklı toyuq ciyəri paşteti',
+      desc: 'Karamelize soğan ilə zənginləşdirilmiş konyaklı toyuq ciyəri paşteti. Zərif və dadlı.',
+      price: 10,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c2',
+      name: 'Vitello tonnato',
+      desc: 'İtalyan klassikası — bişirilmiş dana əti ton balığı sousu ilə servis edilir.',
+      price: 22,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c3',
+      name: 'Zeytun assortisi',
+      desc: 'Müxtəlif növ keyfiyyətli zeytunlardan ibarət assortiment.',
+      price: 8,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c4',
+      name: 'Turşu assortisi',
+      desc: 'Ev üsulunda hazırlanmış müxtəlif turşu növlərindən ibarət assortiment.',
+      price: 10,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c5',
+      name: 'Ət assortisi',
+      desc: 'Premium çeşiddə müxtəlif ət məhsullarından ibarət geniş assortiment.',
+      price: 28,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c6',
+      name: 'Pendir assorti',
+      desc: 'Seçilmiş yerli və idxal pendir növlərindən ibarət gözəl assortiment.',
+      price: 24,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c7',
+      name: 'Siyənək balığı, kartof və marinatlaşdırılmış qırmızı soğan ilə',
+      desc: 'Klassik siyənək balığı, bişirilmiş kartof və marinadlı qırmızı soğan ilə.',
+      price: 15,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'c8',
+      name: 'Dana ətindən tartar',
+      desc: 'Təzə dana ətindən hazırlanmış klassik tartar, xüsusi sous ilə servis edilir.',
+      price: 18,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    }
+  ],
+  salads: [
+    {
+      id: 'sl1',
+      name: 'Humuslu yunan salatı',
+      desc: 'Klassik yunan salatına xüsusi ev humusu əlavə edilmiş zərif kombinasiya.',
+      price: 12,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'sl2',
+      name: 'Sezar salatı toyuq / krevet ilə',
+      desc: 'Klassik Sezar salatı — toyuq və ya krevet seçimi ilə servis edilir.',
+      price: 14,
+      weight: '1 porsiya',
+      img: FOOD_IMG,
+      badge: '14/18 AZN'
+    },
+    {
+      id: 'sl3',
+      name: 'Zoğal sousu və feta ilə çəhrayı pomidor salatı',
+      desc: 'Çəhrayı pomidor, feta pendir və zoğal sousu ilə hazırlanmış yüngül salat.',
+      price: 14,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'sl4',
+      name: 'Stracciatella və çuğundurlu salat',
+      desc: 'Kremli stracciatella pendir və çuğundur kombinasiyasından ibarət dadlı salat.',
+      price: 16,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    }
+  ],
+  musthave: [
+    {
+      id: 'mh1',
+      name: 'Hisə verilmiş dorado balığı',
+      desc: 'Xüsusi üsulla hisə verilmiş təzə dorado balığı. Restoran ləzzəti.',
+      price: 20,
+      weight: '1 porsiya',
+      img: FOOD_IMG,
       badge: 'Populyar'
     },
     {
-      id: 's3',
-      name: 'Sushi Premium Set',
-      desc: 'Klassik Nigiri, Maki, California Roll — hər şey bir yerdə. Suşi sevənlər üçün ideal set.',
-      price: 29,
-      weight: '6 növ, hər birindən',
-      img: 'images/menu-hero.jpg',
-      badge: 'Klassik'
-    }
-  ],
-  rolls: [
-    {
-      id: 'r1',
-      name: 'California Roll',
-      desc: 'Krab əti, avokado, salatalıq, tobiko kürüsü ilə hazırlanmış klassik uramaki roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r2',
-      name: 'Philadelphia Roll',
-      desc: 'Krem pendir, somon, avokado ilə hazırlanmış zəngin dadlı uramaki roll.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    },
-    {
-      id: 'r3',
-      name: 'Hot Crab Roll',
-      desc: 'İsti qızardılmış krab içlikli, xüsusi Katana sousu ilə servis edilən roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/set-n3.jpg'
-    },
-    {
-      id: 'r4',
-      name: 'Hot Salmon Roll',
-      desc: 'Qızardılmış somon içlikli, wasabi mayonezi ilə servis edilən isti roll.',
-      price: 8,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r5',
-      name: 'Baked Roll',
-      desc: 'Fırında bişirilmiş, kremli pendir sousu ilə örtülmüş xüsusi Katana rollları.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    },
-    {
-      id: 'r6',
-      name: 'Spicy Tuna Roll',
-      desc: 'Ədviyyatlı ton balığı, xiyar, sriracha mayonezi ilə hazırlanmış qızğın roll.',
-      price: 9,
-      weight: '8 əd.',
-      img: 'images/set-n3.jpg'
-    },
-    {
-      id: 'r7',
-      name: 'Dragon Roll',
-      desc: 'Karides tempura, avokado, unagi sousu ilə hazırlanmış vizual cəhətdən möhtəşəm roll.',
-      price: 11,
-      weight: '8 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'r8',
-      name: 'Rainbow Roll',
-      desc: 'Krab, avokado California rollu üzərinə somon, ton balığı, karides diləmləri ilə.',
-      price: 12,
-      weight: '8 əd.',
-      img: 'images/gallery1.jpg'
-    }
-  ],
-  nigiri: [
-    {
-      id: 'n1',
-      name: 'Somon Nigiri',
-      desc: 'Təzə Atlantik somonundan hazırlanmış, əl ilə yoğurulmuş pirinc üzərində nigiri.',
+      id: 'mh2',
+      name: 'Saçaqlı pendir Sade / Qızartma',
+      desc: 'Saçaqlı pendir — sade və ya qızardılmış formada servis edilir.',
       price: 5,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 porsiya',
+      img: FOOD_IMG,
+      badge: '5/6 AZN'
     },
     {
-      id: 'n2',
-      name: 'Ton Balığı Nigiri',
-      desc: 'Premium Bluefin ton balığından hazırlanmış, xüsusi mari sousu ilə servis.',
+      id: 'mh3',
+      name: 'Göbələk Çips',
+      desc: 'Xüsusi baharatlı göbələk çipsi — müsahibələrin sevimli qəlyanaltısı.',
+      price: 8,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'mh4',
+      name: 'Qızartma düşbərə',
+      desc: 'Qızardılmış kiçik düşbərə — xarici qəşəng, içi ləziz.',
       price: 6,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 porsiya',
+      img: FOOD_IMG
     },
     {
-      id: 'n3',
-      name: 'Karides Nigiri',
-      desc: 'Bişirilmiş böyük karides, pirinc üzərində incə nori ilə bağlanmış nigiri.',
-      price: 5,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
+      id: 'mh5',
+      name: 'Grenki Parmezan',
+      desc: 'Parmezan pendir ilə hazırlanmış xırtıldayan grenki.',
+      price: 8,
+      weight: '1 porsiya',
+      img: FOOD_IMG
     },
     {
-      id: 'n4',
-      name: 'Unagi Nigiri',
-      desc: 'Şirin-şor teriyaki sousu ilə şüyüdlənmiş tərəvəz balığı (unagi) nigiris.',
+      id: 'mh6',
+      name: 'Evsayağı Aydaxo Çips / Tortilla Çips',
+      desc: 'Ev üsulunda hazırlanmış Aydaxo çipsi və ya tortilla çipsi.',
       price: 7,
-      weight: '2 əd.',
-      img: 'images/menu-hero.jpg'
-    }
-  ],
-  maki: [
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
     {
-      id: 'm1',
-      name: 'Maki Salmon',
-      desc: 'Təzə somon və nori dərinliyindən hazırlanmış sadə, lakin dadlı klassik maki rollları.',
+      id: 'mh7',
+      name: 'Püstə',
+      desc: 'Seçilmiş keyfiyyətli püstə — içki ilə mükəmməl uyğunluq.',
+      price: 10,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'mh8',
+      name: 'Ət Cerki',
+      desc: 'Qurudulmuş ət cerki — zərif, yüngül qəlyanaltı.',
+      price: 6,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'mh9',
+      name: 'Ət Basdırma',
+      desc: 'Xüsusi üsulla hazırlanmış ənənəvi basdırma ət.',
+      price: 10,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'mh10',
+      name: 'Edamame',
+      desc: 'Bişirilmiş edamame — duzlu, sağlam və yüngül qəlyanaltı.',
+      price: 10,
+      weight: '1 porsiya',
+      img: FOOD_IMG
+    },
+    {
+      id: 'mh11',
+      name: 'Edamame Çerez Acılı / Yosunlu',
+      desc: 'Acılı və ya dəniz yosunlu edamame — müxtəlif dad seçimi.',
       price: 5,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
+      weight: '1 porsiya',
+      img: FOOD_IMG
     },
     {
-      id: 'm2',
-      name: 'Maki Ton Balığı',
-      desc: 'Premium ton balığı ilə hazırlanmış ənənəvi Yapon maki rollları.',
-      price: 5,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm3',
-      name: 'Maki Xiyar',
-      desc: 'Kappa maki — vegeterian seçimi, təzə xiyar ilə hazırlanmış yüngül maki rollları.',
-      price: 4,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'm4',
-      name: 'Maki Avokado',
-      desc: 'Kremli avokado ilə hazırlanmış bitki əsaslı yüngül maki rollları.',
-      price: 4,
-      weight: '10 əd.',
-      img: 'images/menu-hero.jpg'
-    }
-  ],
-  drinks: [
-    {
-      id: 'd1',
-      name: 'Coca-Cola',
-      desc: 'Klassik Coca-Cola — suşi ilə mükəmməl cütlük.',
-      price: 2,
-      weight: '0.33L',
-      img: 'images/set-n1.jpg'
-    },
-    {
-      id: 'd2',
-      name: 'Coca-Cola 1L',
-      desc: 'Böyük Coca-Cola, setlər üçün ideal seçim.',
-      price: 4,
-      weight: '1L',
-      img: 'images/set-n1.jpg'
-    },
-    {
-      id: 'd3',
-      name: 'Yaşıl Çay',
-      desc: 'Ənənəvi Yapon yaşıl çayı — suşi ilə klassik kombinasiya.',
-      price: 3,
-      weight: '400ml',
-      img: 'images/menu-hero.jpg'
-    },
-    {
-      id: 'd4',
-      name: 'Miso Şorba',
-      desc: 'Ənənəvi Yapon miso şorbasıı, tofu və dəniz yosunu ilə.',
-      price: 4,
-      weight: '350ml',
-      img: 'images/menu-hero.jpg'
+      id: 'mh12',
+      name: 'Dana İlik Çiməri ilə',
+      desc: 'Zərif dana ilik, xüsusi çiməri sousu ilə hazırlanmış premium qəlyanaltı.',
+      price: 16,
+      weight: '1 porsiya',
+      img: FOOD_IMG
     }
   ]
 };
 
 const faqData = [
   {
-    q: 'Çatdırılma müddəti nə qədərdir?',
-    a: 'Bakı daxilindəki sifarişlər üçün ortalama çatdırılma müddəti 30-60 dəqiqədir. Sifariş verildikdən sonra kuryerimiz sizinlə əlaqə saxlayır.'
-  },
-  {
-    q: 'Minimum sifariş məbləği nədir?',
-    a: 'Minimum sifariş məbləği 10 AZN-dir. Çatdırılma xidmətimiz pulsuzdur (müəyyən rayonlar üçün şərtlər tətbiq oluna bilər).'
+    q: 'Rezervasiya necə etmək olar?',
+    a: 'Rezervasiya üçün WhatsApp vasitəsilə bizimlə əlaqə saxlaya bilərsiniz. Rezervasiya bölməsini açıb formu doldurun — mesajınız birbaşa bizə çatır.'
   },
   {
     q: 'Rezervasiya üçün depozit tələb olunurmu?',
@@ -240,26 +300,30 @@ const faqData = [
     a: 'Bəli! Şirkətlər, tədbirlər və böyük qruplar üçün xüsusi korporativ menyu və endirim proqramlarımız mövcuddur. WhatsApp vasitəsilə bizimlə əlaqə saxlayın.'
   },
   {
-    q: 'Qablaşdırma necədir? Eco-friendlydir?',
-    a: 'Biz ekoloji cəhətdən təmiz, geri dönüşümlü qablaşdırma materiallarından istifadə edirik. Soyuducu paketlər suşini çatdırılma zamanı ən təzə vəziyyətdə saxlayır.'
+    q: 'Restoranın iş saatları necədir?',
+    a: 'B.E – Cümə: 10:00–23:00 | Şənbə: 10:00–24:00 | Bazar: 11:00–23:00.'
   },
   {
-    q: 'Restoranın iş saatları necədir?',
-    a: 'B.E – Cümə: 10:00–23:00 | Şənbə: 10:00–24:00 | Bazar: 11:00–23:00. Çatdırılma xidməti restoran iş saatları daxilindədir.'
+    q: 'Canlı musiqi olurmu?',
+    a: 'Bəli, on4gastro-da müəyyən günlərdə canlı musiqi gecələri keçirilir. Aktual proqram üçün Instagram səhifəmizi (@on4gastro) izləyin.'
+  },
+  {
+    q: 'Uşaqlar üçün menyu varmı?',
+    a: 'Bəli, uşaq dostu menyumuz mövcuddur. Zəhmət olmasa əlaqə saxlayın ki, ən uyğun variantları sizinlə paylaşaq.'
   }
 ];
 
 const vacanciesData = [
   {
     id: 'v1',
-    icon: '🍱',
-    title: 'Suşi Ustad (Itamae)',
+    icon: '🍽️',
+    title: 'Aşpaz',
     type: 'Tam Ştat',
-    salary: '800 – 1200 AZN',
+    salary: '800 – 1400 AZN',
     schedule: 'Dəyişən növbə (2/2)',
-    requirements: 'Ən az 1 il suşi hazırlama təcrübəsi, gigiyena sertifikatı',
-    desc: 'Katana mütbəxinə peşəkar suşi ustad axtarırıq. Kreativlik, dəqiqlik və komanda ruhu vacibdir.',
-    duties: 'Menyu maddələrinin hazırlanması, freshness nəzarəti, müştəri sifarişlərinin icrasını'
+    requirements: 'Ən az 2 il mətbəx təcrübəsi, gigiyena sertifikatı',
+    desc: 'on4gastro mütbəxinə peşəkar aşpaz axtarırıq. Kreativlik, dəqiqlik və komanda ruhu vacibdir.',
+    duties: 'Menyu maddələrinin hazırlanması, freshness nəzarəti, müştəri sifarişlərinin icrası'
   },
   {
     id: 'v2',
@@ -275,13 +339,13 @@ const vacanciesData = [
   {
     id: 'v3',
     icon: '👩‍💼',
-    title: 'Kassir / Operator',
+    title: 'Ofisiant',
     type: 'Tam Ştat',
     salary: '600 – 900 AZN',
     schedule: 'Dəyişən növbə',
-    requirements: 'Kompüter savadlılığı, ünsiyyət bacarığı, 18+ yaş',
-    desc: 'Müştəri xidmətləri üzrə kassir/operator axtarırıq. Qulaqardına vurmamaq, gülərüz olmaq vacibdir.',
-    duties: 'Sifarişlərin qəbulu, ödəniş əməliyyatları, müştəri məmnuniyyəti'
+    requirements: 'Ünsiyyət bacarığı, gülərüz, 18+ yaş',
+    desc: 'Müştəri xidmətləri üzrə ofisiant axtarırıq. Qulaqardına vurmamaq, gülərüz olmaq vacibdir.',
+    duties: 'Sifarişlərin qəbulu, müştəri xidməti, masaların servis edilməsi'
   },
   {
     id: 'v4',
@@ -301,7 +365,6 @@ const vacanciesData = [
 function showPage(pageId) {
   const oldPage = document.getElementById('page-' + currentPage);
   if (oldPage) {
-    // Save scroll position of current page
     PAGE_SCROLL_MAP[currentPage] = window.scrollY;
     oldPage.classList.remove('active');
   }
@@ -312,18 +375,15 @@ function showPage(pageId) {
   if (!newPage) return;
   newPage.classList.add('active');
 
-  // Update nav active state
   document.querySelectorAll('.nav-link').forEach(link => {
     link.classList.toggle('active', link.dataset.page === pageId);
   });
 
-  // Restore scroll position for the new page
   const savedScroll = PAGE_SCROLL_MAP[pageId] || 0;
   window.scrollTo({ top: savedScroll, behavior: 'instant' });
 }
 
 function goBack() {
-  // Save current scroll
   PAGE_SCROLL_MAP[currentPage] = window.scrollY;
   showPage('home');
 }
@@ -408,7 +468,6 @@ function renderCart() {
   emptyEl.style.display = isEmpty ? 'flex' : 'none';
   footerEl.style.display = isEmpty ? 'none' : 'block';
 
-  // Remove old items (not the empty notice)
   const existingItems = itemsEl.querySelectorAll('.cart-item');
   existingItems.forEach(el => el.remove());
 
@@ -416,7 +475,7 @@ function renderCart() {
     const div = document.createElement('div');
     div.className = 'cart-item';
     div.innerHTML = `
-      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/menu-hero.jpg'" />
+      <img class="cart-item-img" src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/food.jpg'" />
       <div class="cart-item-info">
         <div class="cart-item-name">${escHtml(item.name)}</div>
         <div class="cart-item-price">${item.price * item.qty} AZN</div>
@@ -434,7 +493,7 @@ function renderCart() {
 function bumpCartCount() {
   const el = document.getElementById('cartCount');
   el.classList.remove('bump');
-  void el.offsetWidth; // reflow
+  void el.offsetWidth;
   el.classList.add('bump');
   setTimeout(() => el.classList.remove('bump'), 300);
 }
@@ -442,7 +501,7 @@ function bumpCartCount() {
 function sendOrder() {
   if (cart.length === 0) return;
 
-  let msg = '🍱 *YENİ SİFARİŞ — Sushi Katana*\n\n';
+  let msg = '🍽️ *YENİ SİFARİŞ — on4gastro*\n\n';
   msg += '━━━━━━━━━━━━━━━━━━━━\n';
   cart.forEach((item, idx) => {
     msg += `${idx + 1}. ${item.name}\n   ${item.qty} × ${item.price} AZN = ${item.qty * item.price} AZN\n`;
@@ -450,7 +509,7 @@ function sendOrder() {
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   msg += '━━━━━━━━━━━━━━━━━━━━\n';
   msg += `💰 *CƏMİ: ${total} AZN*\n\n`;
-  msg += '📍 Çatdırılma ünvanınızı yazın.';
+  msg += '📍 Masa nömrənizi və ya ünvanınızı yazın.';
 
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank', 'noopener,noreferrer');
@@ -477,7 +536,7 @@ function renderMenuGrids() {
       card.innerHTML = `
         <div class="menu-card-img">
           ${badgeHtml}
-          <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/menu-hero.jpg'" />
+          <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" onerror="this.src='images/food.jpg'" />
         </div>
         <div class="menu-card-body">
           <div class="menu-card-name">${escHtml(item.name)}</div>
@@ -532,7 +591,7 @@ function closeProductModalBtn() {
 
 function renderFaq() {
   const list = document.getElementById('faqList');
-  faqData.forEach((item, i) => {
+  faqData.forEach((item) => {
     const el = document.createElement('div');
     el.className = 'faq-item';
     el.innerHTML = `
@@ -551,7 +610,6 @@ function renderFaq() {
 function toggleFaq(btn) {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');
-  // Close all
   document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
   if (!isOpen) item.classList.add('open');
 }
@@ -611,7 +669,7 @@ function closeVacancyModalBtn() {
 
 function applyVacancy() {
   if (!currentVacancy) return;
-  const msg = `👋 *Vakansiyaya Müraciət — Sushi Katana*\n\n🔹 *Vəzifə:* ${currentVacancy.title}\n🔹 *İş rejimi:* ${currentVacancy.type}\n\nSalam! Bu vakansiya ilə maraqlanıram. Əlaqə saxlamaq istəyirəm.`;
+  const msg = `👋 *Vakansiyaya Müraciət — on4gastro*\n\n🔹 *Vəzifə:* ${currentVacancy.title}\n🔹 *İş rejimi:* ${currentVacancy.type}\n\nSalam! Bu vakansiya ilə maraqlanıram. Əlaqə saxlamaq istəyirəm.`;
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 
@@ -632,7 +690,7 @@ function submitReservation(e) {
   }
 
   const formattedDate = formatDate(date);
-  let msg = `📅 *REZERVASIYA — Sushi Katana*\n\n`;
+  let msg = `📅 *REZERVASIYA — on4gastro*\n\n`;
   msg += `━━━━━━━━━━━━━━━━━━━━\n`;
   msg += `👤 *Ad, Soyad:* ${name}\n`;
   msg += `📞 *Telefon:* ${phone}\n`;
@@ -719,7 +777,6 @@ document.addEventListener('DOMContentLoaded', function() {
   renderVacancies();
   renderCart();
 
-  // Set min date for reservation to today
   const today = new Date().toISOString().split('T')[0];
   const resDate = document.getElementById('resDate');
   if (resDate) resDate.min = today;
